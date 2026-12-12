@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rúbrica · Descargar</title>
+<meta name="description" content="Sistema de expedientes para escribanías. Se instala en tu oficina y los datos quedan ahí.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --tinta:#14213d; --tinta-2:#43506e; --papel:#eef1f6; --hoja:#fff; --linea:#cfd6e2; --lacre:#a8343a; --lacre-2:#8c2a30; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font:17px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif; }
+  h1, h2, .marca { font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif; }
+  .ancho { max-width:960px; margin:0 auto; padding:0 20px; }
+  a { color:var(--lacre); }
+  a:focus-visible { outline:3px solid #f2b544; outline-offset:3px; }
+
+  header { background:var(--tinta); color:#fff; padding:28px 0 0; }
+  .marca { display:flex; align-items:center; gap:12px; font-size:24px; font-weight:600; }
+  .marca img { width:44px; height:44px; }
+  h1 { font-size:clamp(34px,6vw,58px); line-height:1.08; margin:44px 0 16px; max-width:15ch; }
+  .bajada { color:#c6cde0; font-size:19px; max-width:52ch; margin:0 0 28px; }
+  .botones { display:flex; flex-wrap:wrap; align-items:center; gap:18px; }
+  .btn { display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:8px; background:var(--lacre); color:#fff; font-weight:600; text-decoration:none; }
+  .btn:hover { background:var(--lacre-2); }
+  header .botones a:not(.btn) { color:#fff; }
+  .version { color:#9aa5c2; font-size:14px; margin:14px 0 0; }
+  header figure { margin:44px 0 0; }
+  header figure img { display:block; width:100%; height:auto; border-radius:12px 12px 0 0; }
+
+  section { padding:56px 0 0; }
+  h2 { font-size:30px; margin:0 0 20px; }
+  dl { margin:0; border-top:1px solid var(--linea); }
+  dl div { display:grid; grid-template-columns:220px 1fr; gap:8px 24px; padding:16px 0; border-bottom:1px solid var(--linea); }
+  dt { font-weight:700; }
+  dd { margin:0; color:var(--tinta-2); }
+  figure.suelta { margin:32px 0 0; }
+  figure.suelta img { width:100%; height:auto; border-radius:12px; border:1px solid var(--linea); }
+  figcaption { font-size:14px; color:var(--tinta-2); margin-top:8px; }
+  .sistemas { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .sistema { background:var(--hoja); border:1px solid var(--linea); border-radius:12px; padding:22px; }
+  .sistema h3 { margin:0 0 10px; }
+  .sistema ol { padding-left:20px; margin:0 0 14px; color:var(--tinta-2); font-size:15px; }
+  .sistema p { margin:0; font-size:15px; }
+  footer { padding:56px 0 40px; font-size:14px; color:var(--tinta-2); }
+  @media (max-width:640px) { dl div { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <div class="marca"><img src="icon.png" alt="">Rúbrica</div>
+    <h1>Los expedientes de tu escribanía, en tu oficina.</h1>
+    <p class="bajada">Se instala en una computadora de la escribanía y las demás entran por la red. Los datos no salen de ahí y no hace falta internet para trabajar.</p>
+    <div class="botones">
+      <a class="btn" id="principal" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Descargar Rúbrica</a>
+      <a href="#instalar">Otros sistemas e instrucciones</a>
+    </div>
+    <p class="version" id="version">Windows, Mac y Linux</p>
+    <figure><img src="generar.png" alt="Pantalla de un expediente generando un documento de Word con sus datos (ejemplo)"></figure>
+  </div>
+</header>
+
+<main class="ancho">
+  <section aria-labelledby="h-hace">
+    <h2 id="h-hace">Qué hace</h2>
+    <dl>
+      <div><dt>Expedientes</dt><dd>Estado de cada trámite, historial de cambios y regularizaciones con sus personas y documentación.</dd></div>
+      <div><dt>Agenda</dt><dd>Turnos por día, semana o mes, con quién atiende cada uno y aviso si se superponen.</dd></div>
+      <div><dt>Vencimientos</dt><dd>Certificados, inscripciones y plazos, con aviso dentro del programa los días antes que elijas.</dd></div>
+      <div><dt>Plantillas de Word</dt><dd>Subís tus modelos y se completan con los datos del expediente.</dd></div>
+      <div><dt>Usuarios y permisos</dt><dd>Escribano, empleado o solo consulta.</dd></div>
+      <div><dt>Copias de seguridad</dt><dd>Automáticas, en la computadora principal.</dd></div>
+    </dl>
+    <figure class="suelta">
+      <img src="vencimientos.png" alt="Lista de vencimientos ordenados por fecha (ejemplo)">
+      <figcaption>Las capturas usan datos inventados.</figcaption>
+    </figure>
+  </section>
+
+  <section id="instalar" aria-labelledby="h-inst">
+    <h2 id="h-inst">Instalación</h2>
+    <div class="sistemas">
+      <div class="sistema">
+        <h3>Windows</h3>
+        <ol>
+          <li>Abrí el instalador.</li>
+          <li>Si dice "Windows protegió su PC", tocá <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</li>
+          <li>En la primera pantalla elegí si es la computadora principal o una que se conecta a ella.</li>
+        </ol>
+        <p><a data-archivo="Setup.*\.exe$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Descargar para Windows</a></p>
+      </div>
+      <div class="sistema">
+        <h3>Mac</h3>
+        <ol>
+          <li>Abrí el <strong>.dmg</strong> y arrastrá Rúbrica a Aplicaciones.</li>
+          <li>La primera vez macOS la frena. Entrá a <strong>Ajustes del Sistema</strong>, <strong>Privacidad y seguridad</strong>, y tocá <strong>Abrir igualmente</strong>.</li>
+        </ol>
+        <p><a data-archivo="arm64\.dmg$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Mac con chip Apple (M1 o posterior)</a><br>
+           <a data-archivo="x64\.dmg$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Mac con Intel</a></p>
+      </div>
+      <div class="sistema">
+        <h3>Linux</h3>
+        <ol>
+          <li>Descomprimí el archivo.</li>
+          <li>Ejecutá <strong>rubrica-desktop</strong> dentro de la carpeta.</li>
+        </ol>
+        <p><a data-archivo="\.tar\.gz$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Descargar para Linux</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ancho">Los instaladores todavía no tienen firma de Microsoft ni de Apple, por eso aparece un aviso al abrirlos la primera vez.</footer>
+
+<script>
+  fetch('https://api.github.com/repos/martinezalvarezmariano66-lang/rubrica-download/releases/latest')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rel => {
+      const buscar = patron => rel.assets.find(a => new RegExp(patron).test(a.name))
+      document.querySelectorAll('[data-archivo]').forEach(a => {
+        const f = buscar(a.dataset.archivo)
+        if (f) a.href = f.browser_download_url
+      })
+      document.getElementById('version').textContent = `Versión ${rel.tag_name.replace(/^v/, '')} para Windows, Mac y Linux`
+      // El botón principal baja directo en Windows; en Mac lleva a elegir el chip
+      const boton = document.getElementById('principal')
+      const win = buscar('Setup.*\\.exe$')
+      if (/Windows/.test(navigator.userAgent) && win) { boton.href = win.browser_download_url; boton.textContent = 'Descargar para Windows' }
+      else if (/Macintosh/.test(navigator.userAgent)) { boton.href = '#instalar'; boton.textContent = 'Descargar para Mac' }
+    })
+    .catch(() => {})
+</script>
+</body>
+</html>
