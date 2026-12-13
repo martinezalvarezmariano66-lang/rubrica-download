@@ -29,7 +29,6 @@ h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:44px 0 16px;max-width:
 .equipo img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit}
 .pc{left:6%;top:0;width:72%;aspect-ratio:4/3;padding:1%;border-radius:16px}.pc img{border-radius:8px}
 .tablet{right:1%;top:18%;width:28%;aspect-ratio:3/4;padding:.8%;border-radius:20px;animation-delay:.2s,-2s}.tablet img{border-radius:13px}
-.celu{left:0;bottom:-3%;width:15%;aspect-ratio:375/740;padding:.5%;border-radius:22px;animation-delay:.4s,-4s}.celu img{border-radius:17px}
 section{padding:64px 0 0}h2{font-size:32px;margin:0 0 8px}.sub{color:var(--tinta-2);margin:0 0 24px;max-width:60ch}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tabs button{font:600 15px system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--linea);background:var(--hoja);color:var(--tinta);cursor:pointer;transition:.2s}
@@ -55,7 +54,7 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
 <header>
   <div class="ancho">
     <div class="marca"><img src="icon.png" alt=""><div>Rúbrica<br><small>BY NARCEA SAS</small></div></div>
-    <h1>Tu escribanía en la computadora, la tablet y el celular.</h1>
+    <h1>Tu escribanía en la computadora y en la tablet.</h1>
     <p class="bajada">Se instala en una computadora de la oficina y los demás equipos entran por el wifi. Los datos se quedan en la escribanía y se puede trabajar sin internet.</p>
     <div class="botones">
       <a class="btn" id="principal" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Descargar Rúbrica</a>
@@ -65,7 +64,6 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
     <div class="equipos">
       <figure class="equipo pc"><img src="equipo-pc.png" alt="Un expediente abierto en la computadora (datos inventados)"></figure>
       <figure class="equipo tablet"><img src="equipo-tablet.png" alt="La lista de expedientes en una tablet"></figure>
-      <figure class="equipo celu"><img src="equipo-celu.png" alt="El resumen del día en un celular"></figure>
     </div>
   </div>
 </header>
@@ -73,11 +71,11 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
 <main class="ancho">
   <section id="instalar" aria-labelledby="h-inst">
     <h2 id="h-inst">Instalalo en tus equipos</h2>
-    <p class="sub">Primero la computadora, que es donde viven los datos. Después sumás la tablet y el celular escaneando un código.</p>
+    <p class="sub">Primero la computadora, que es donde viven los datos. Después sumás la tablet escaneando un código.</p>
     <div class="tabs" role="tablist" aria-label="Elegí tu equipo">
       <button role="tab" id="t-pc" aria-controls="p-pc" aria-selected="true">Computadora</button>
       <button role="tab" id="t-tablet" aria-controls="p-tablet" aria-selected="false">Tablet</button>
-      <button role="tab" id="t-celu" aria-controls="p-celu" aria-selected="false">Celular</button>
+      <button role="tab" id="t-celu" aria-controls="p-celu" aria-selected="false">Celular · próximamente</button>
     </div>
     <div class="panel" role="tabpanel" id="p-pc" aria-labelledby="t-pc">
       <span class="etiqueta">Todas las funciones</span>
@@ -90,14 +88,12 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
     <div class="panel" role="tabpanel" id="p-tablet" aria-labelledby="t-tablet" hidden>
       <span class="etiqueta">Trabajo completo</span>
       <p>Expedientes, clientes, agenda, caja, trámites y plantillas. Las copias de seguridad externas y el borrado de datos se hacen en la computadora.</p>
-      <div class="cols"><div><h3>Android</h3><ol><li>Desde la tablet, bajá la app.</li><li>Al abrir el archivo, permití instalar apps de este origen.</li><li>En la computadora, tocá <b>Celular y tablet</b> y escaneá el código desde la app.</li></ol><a class="btn" href="Rubrica.apk" download>Bajar la app para Android</a></div><div><h3>iPad</h3><ol><li>En la computadora, tocá <b>Celular y tablet</b> y apuntale con la cámara.</li><li>Abrilo en <b>Safari</b>, Compartir y <b>Agregar a inicio</b>.</li></ol></div></div>
+      <div class="cols"><div><h3>Android</h3><ol><li>Desde la tablet, bajá la app.</li><li>Al abrir el archivo, permití instalar apps de este origen.</li><li>En la computadora, tocá <b>Tablet</b> y escaneá el código desde la app.</li></ol><a class="btn" href="Rubrica.apk" download>Bajar la app para Android</a></div><div><h3>iPad</h3><ol><li>En la computadora, tocá <b>Tablet</b> y apuntale con la cámara.</li><li>Abrilo en <b>Safari</b>, Compartir y <b>Agregar a inicio</b>.</li></ol></div></div>
       <p>La computadora tiene que estar encendida. Fuera de la oficina no funciona.</p>
     </div>
     <div class="panel" role="tabpanel" id="p-celu" aria-labelledby="t-celu" hidden>
-      <span class="etiqueta">Lo indispensable</span>
-      <p>El día de hoy, a quién avisar, vencimientos, tareas, expedientes, clientes y agenda.</p>
-      <div class="cols"><div><h3>Android</h3><ol><li>Bajá la app y permití instalarla.</li><li>Escaneá desde la app el código de <b>Celular y tablet</b>.</li></ol><a class="btn" href="Rubrica.apk" download>Bajar la app para Android</a></div><div><h3>iPhone</h3><ol><li>Escaneá el código con la cámara.</li><li>En Safari, Compartir y <b>Agregar a inicio</b>.</li></ol></div></div>
-      <p>La computadora tiene que estar encendida. Fuera de la oficina no funciona.</p>
+      <span class="etiqueta">Próximamente</span>
+      <p>Hoy Rúbrica se usa en la computadora y en la tablet. La versión para celular todavía no está disponible.</p>
     </div>
   </section>
 
