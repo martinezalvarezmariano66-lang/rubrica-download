@@ -55,9 +55,9 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
   <div class="ancho">
     <div class="marca"><img src="icon.png" alt=""><div>Rúbrica<br><small>BY NARCEA SAS</small></div></div>
     <h1>Tu escribanía en la computadora y en la tablet.</h1>
-    <p class="bajada">Se instala en una computadora de la oficina y los demás equipos entran por el wifi. Los datos viven en la computadora de la escribanía y se puede trabajar sin internet.</p>
+    <p class="bajada">Se instala en la computadora de la oficina, o en una tablet Android que trabaja sola con sus propios datos. Se puede trabajar sin internet.</p>
     <div class="botones">
-      <a class="btn" id="principal" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Descargar Rúbrica</a>
+      <a class="btn" id="principal" href="#instalar">Descargar Rúbrica</a>
       <a href="#instalar">Ver cómo se instala en cada equipo</a>
     </div>
     <p class="version" id="version">Windows, Mac y Linux</p>
@@ -80,9 +80,9 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
     <div class="panel" role="tabpanel" id="p-pc" aria-labelledby="t-pc">
       <span class="etiqueta">Todas las funciones</span>
       <div class="cols">
-        <div><h3>Windows</h3><ol><li>Abrí el instalador.</li><li>Si dice "Windows protegió su PC", tocá <b>Más información</b> y <b>Ejecutar de todas formas</b>.</li></ol><a data-archivo="Setup.*\.exe$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Descargar para Windows</a></div>
-        <div><h3>Mac</h3><ol><li>Abrí el <b>.dmg</b> y arrastrá Rúbrica a Aplicaciones.</li><li>La primera vez, en <b>Ajustes del Sistema</b>, <b>Privacidad y seguridad</b>, tocá <b>Abrir igualmente</b>.</li></ol><a data-archivo="arm64\.dmg$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Mac con chip Apple</a><br><a data-archivo="x64\.dmg$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Mac con Intel</a></div>
-        <div><h3>Linux</h3><ol><li>Dale permiso de ejecución al archivo.</li><li>Abrilo con doble clic.</li></ol><a data-archivo="\.AppImage$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/latest">Descargar para Linux</a></div>
+        <div><h3>Windows</h3><ol><li>Abrí el instalador.</li><li>Si dice "Windows protegió su PC", tocá <b>Más información</b> y <b>Ejecutar de todas formas</b>.</li></ol><a data-archivo="Setup.*\.exe$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/download/v2.38.0/Rubrica-Setup-2.38.0.exe">Descargar para Windows</a></div>
+        <div><h3>Mac</h3><ol><li>Abrí el <b>.dmg</b> y arrastrá Rúbrica a Aplicaciones.</li><li>La primera vez, en <b>Ajustes del Sistema</b>, <b>Privacidad y seguridad</b>, tocá <b>Abrir igualmente</b>.</li></ol><a data-archivo="arm64\.dmg$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/download/v2.38.0/Rubrica-2.38.0-arm64.dmg">Mac con chip Apple</a><br><a data-archivo="x64\.dmg$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/download/v2.38.0/Rubrica-2.38.0-x64.dmg">Mac con Intel</a></div>
+        <div><h3>Linux</h3><ol><li>Dale permiso de ejecución al archivo.</li><li>Abrilo con doble clic.</li></ol><a data-archivo="\.AppImage$" href="https://github.com/martinezalvarezmariano66-lang/rubrica-download/releases/download/v2.38.0/Rubrica-2.38.0-x86_64.AppImage">Descargar para Linux</a></div>
       </div>
     </div>
     <div class="panel" role="tabpanel" id="p-tablet" aria-labelledby="t-tablet" hidden>
@@ -125,6 +125,11 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
   const ua = navigator.userAgent
   if (/iPad|Tablet/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua))) elegir(document.getElementById('t-tablet'))
   else if (/iPhone|Android/.test(ua)) elegir(document.getElementById('t-celu'))
+  const principal = document.getElementById('principal')
+  const dirigir = (href, texto) => { principal.href = href; principal.textContent = texto }
+  if (/Android/.test(ua)) dirigir('Rubrica.apk', 'Descargar para Android')
+  else if (/Windows/.test(ua)) dirigir(document.querySelector('[data-archivo^="Setup"]').href, 'Descargar para Windows')
+  else if (/Macintosh/.test(ua) && navigator.maxTouchPoints <= 1) dirigir('#instalar', 'Descargar para Mac')
   const ver = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target) } }), { threshold: .2 })
   document.querySelectorAll('.aparece').forEach(el => ver.observe(el))
 </script>
@@ -139,10 +144,8 @@ footer.ancho{padding:64px 20px 40px;font-size:14px;color:var(--tinta-2)}
       })
       document.getElementById('version').textContent = `Versión ${rel.tag_name.replace(/^v/, '')} para Windows, Mac y Linux`
       // El botón principal baja directo en Windows; en Mac lleva a elegir el chip
-      const boton = document.getElementById('principal')
       const win = buscar('Setup.*\\.exe$')
-      if (/Windows/.test(navigator.userAgent) && win) { boton.href = win.browser_download_url; boton.textContent = 'Descargar para Windows' }
-      else if (/Macintosh/.test(navigator.userAgent)) { boton.href = '#instalar'; boton.textContent = 'Descargar para Mac' }
+      if (/Windows/.test(navigator.userAgent) && win) principal.href = win.browser_download_url
     })
     .catch(() => {})
 </script>
